@@ -4,7 +4,7 @@
   "date": "2026-12-03",
   "opp": "Penguin Potters",
   "venue": "away",
-  "status": "Doubles 2 in play",
+  "status": "Doubles 3 in play",
   "start": "2026-12-03T20:30:00+01:00",
   "frames": [
     {
@@ -53,14 +53,14 @@
       "label": "Doubles 2",
       "us": "Álvaro Jiménez & Ana Ramos",
       "them": "Paul Stedman & Ash Melvin",
-      "r": "live"
+      "r": "L"
     },
     {
       "label": "Doubles 3",
       "us": "Tom Hughes & Darren Baillie",
       "them": "Wendy Witney & Geoff Pease",
-      "r": ""
+      "r": "live"
     }
   ],
-  "updated": "2026-12-03T22:22"
+  "updated": "2026-12-03T22:40"
 }
