@@ -4,7 +4,7 @@
   "date": "2026-12-03",
   "opp": "Penguin Potters",
   "venue": "away",
-  "status": "Singles 2 in play",
+  "status": "Singles 3 in play",
   "start": "2026-12-03T20:30:00+01:00",
   "frames": [
     {
@@ -17,13 +17,13 @@
       "label": "Singles 2",
       "us": "Bob Whelan",
       "them": "Ash Melvin",
-      "r": "live"
+      "r": "W"
     },
     {
       "label": "Singles 3",
       "us": "Álvaro Jiménez",
       "them": "Alan Craine",
-      "r": ""
+      "r": "live"
     },
     {
       "label": "Singles 4",
@@ -62,5 +62,5 @@
       "r": ""
     }
   ],
-  "updated": "2026-12-03T20:51"
+  "updated": "2026-12-03T20:54"
 }
