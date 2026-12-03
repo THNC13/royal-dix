@@ -4,7 +4,7 @@
   "date": "2026-12-03",
   "opp": "Penguin Potters",
   "venue": "away",
-  "status": "Singles 3 in play",
+  "status": "Singles 4 in play",
   "start": "2026-12-03T20:30:00+01:00",
   "frames": [
     {
@@ -23,13 +23,13 @@
       "label": "Singles 3",
       "us": "Álvaro Jiménez",
       "them": "Alan Craine",
-      "r": "live"
+      "r": "L"
     },
     {
       "label": "Singles 4",
       "us": "Göran Nielsen",
       "them": "Wendy Witney",
-      "r": ""
+      "r": "live"
     },
     {
       "label": "Singles 5",
@@ -62,5 +62,5 @@
       "r": ""
     }
   ],
-  "updated": "2026-12-03T20:54"
+  "updated": "2026-12-03T21:08"
 }
