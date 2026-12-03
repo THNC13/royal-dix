@@ -4,7 +4,7 @@
   "date": "2026-12-03",
   "opp": "Penguin Potters",
   "venue": "away",
-  "status": "Doubles 3 in play",
+  "status": "Full time",
   "start": "2026-12-03T20:30:00+01:00",
   "frames": [
     {
@@ -59,8 +59,8 @@
       "label": "Doubles 3",
       "us": "Tom Hughes & Darren Baillie",
       "them": "Wendy Witney & Geoff Pease",
-      "r": "live"
+      "r": "W"
     }
   ],
-  "updated": "2026-12-03T22:40"
+  "updated": "2026-12-03T23:27"
 }
