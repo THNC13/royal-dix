@@ -4,7 +4,7 @@
   "date": "2026-12-03",
   "opp": "Penguin Potters",
   "venue": "away",
-  "status": "Singles 4 in play",
+  "status": "Singles 6 in play",
   "start": "2026-12-03T20:30:00+01:00",
   "frames": [
     {
@@ -29,7 +29,7 @@
       "label": "Singles 4",
       "us": "Göran Nielsen",
       "them": "Wendy Witney",
-      "r": "live"
+      "r": "W"
     },
     {
       "label": "Singles 5",
@@ -41,7 +41,7 @@
       "label": "Singles 6",
       "us": "Tom Hughes",
       "them": "Geoff Pease",
-      "r": ""
+      "r": "live"
     },
     {
       "label": "Doubles 1",
@@ -62,5 +62,5 @@
       "r": ""
     }
   ],
-  "updated": "2026-12-03T21:34"
+  "updated": "2026-12-03T21:43"
 }
