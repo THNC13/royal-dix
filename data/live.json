@@ -4,7 +4,7 @@
   "date": "2026-12-03",
   "opp": "Penguin Potters",
   "venue": "away",
-  "status": "Doubles 1 in play",
+  "status": "Doubles 2 in play",
   "start": "2026-12-03T20:30:00+01:00",
   "frames": [
     {
@@ -47,13 +47,13 @@
       "label": "Doubles 1",
       "us": "Bob Whelan & Göran Nielsen",
       "them": "Alan Craine & Graham Cox",
-      "r": "live"
+      "r": "L"
     },
     {
       "label": "Doubles 2",
       "us": "Álvaro Jiménez & Ana Ramos",
       "them": "Paul Stedman & Ash Melvin",
-      "r": ""
+      "r": "live"
     },
     {
       "label": "Doubles 3",
@@ -62,5 +62,5 @@
       "r": ""
     }
   ],
-  "updated": "2026-12-03T21:52"
+  "updated": "2026-12-03T22:22"
 }
