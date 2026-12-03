@@ -12,21 +12,21 @@ window.RD = {
   season: "2026/27",
   lastUpdated: "2026-12-03",
   leagueAfterWeek: 7,
-  leaguePartial: "Includes Royal Dix v Penguin Potters from week 8. The other week 8 results will follow",
+  leaguePartial: "Includes Royal Dix v Penguin Potters, Royal Oak v Wobbly Dix and Boulevard v Smokeys Men from week 8. The other week 8 results will follow",
 
   // ---------- LEAGUE TABLE ----------
   // Keep rows in the same order as the official table (the site does not re-sort).
   // p = matches played, w = matches won, l = matches lost,
   // f = frames for, a = frames against, pts = league points
   league: [
-    { team: "Royal Oak",               p: 7, w: 6, l: 1, f: 45, a: 18, pts: 51 },
-    { team: "Smokeys Men",             p: 7, w: 6, l: 1, f: 43, a: 20, pts: 49 },
+    { team: "Royal Oak",               p: 8, w: 7, l: 1, f: 52, a: 20, pts: 59 },
+    { team: "Smokeys Men",             p: 8, w: 7, l: 1, f: 50, a: 22, pts: 57 },
     { team: "Churchills",              p: 7, w: 5, l: 2, f: 40, a: 23, pts: 45 },
     { team: "El Barquito",             p: 6, w: 5, l: 1, f: 33, a: 21, pts: 38 },
     { team: "Royal Dix",               p: 7, w: 3, l: 4, f: 34, a: 29, pts: 37, us: true },
-    { team: "Boulevard",               p: 7, w: 3, l: 4, f: 31, a: 32, pts: 34 },
+    { team: "Boulevard",               p: 8, w: 3, l: 5, f: 33, a: 39, pts: 36 },
     { team: "Penguin Potters",         p: 7, w: 3, l: 4, f: 30, a: 33, pts: 33 },
-    { team: "Wobbly Dix",              p: 6, w: 3, l: 3, f: 27, a: 27, pts: 30 },
+    { team: "Wobbly Dix",              p: 7, w: 3, l: 4, f: 29, a: 34, pts: 32 },
     { team: "Captain 'N",              p: 6, w: 1, l: 5, f: 17, a: 37, pts: 18 },
     { team: "Smokeys Hot Shotz",       p: 6, w: 1, l: 5, f: 13, a: 41, pts: 14 },
     { team: "Churchills Pink Ladies",  p: 6, w: 0, l: 6, f: 11, a: 43, pts: 11 }
