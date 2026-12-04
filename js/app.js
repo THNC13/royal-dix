@@ -88,9 +88,9 @@
     $("players-body").innerHTML = rows.map(function (r, i) {
       var pl = r.pl, pc = pct(r);
       var pcTxt = pc === null ? '<span class="na">–</span>' : pc.toFixed(0) + "%";
-      var bar = pc === null ? "" : '<span class="bar"><i style="width:' + pc.toFixed(0) + '%"></i></span>';
+      var bar = pc === null ? "" : '<span class="mcue" title="' + r.w + " won, " + (r.p - r.w) + ' lost">' + (r.w ? '<i class="y" style="flex:' + r.w + '"></i>' : "") + (r.p - r.w ? '<i class="r" style="flex:' + (r.p - r.w) + '"></i>' : "") + "</span>";
       var form = r.form.slice(-5).map(function (x) {
-        return '<i class="' + (x === "W" ? "w" : "l") + '" title="' + (x === "W" ? "Won" : "Lost") + '"></i>';
+        return '<span class="pb pb-s ' + (x === "W" ? "pb-y" : "pb-r") + '" title="' + (x === "W" ? "Won" : "Lost") + '"></span>';
       }).join("");
       return '<tr id="pl-' + pl.ball + '" class="' + (i === 0 && pc !== null ? "first" : "") + '">' +
         '<td class="pos c-pos">' + (pc !== null ? i + 1 : "–") + "</td>" +

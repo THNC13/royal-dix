@@ -14,15 +14,34 @@
   $("pf-bio").textContent = pl.bio || "";
   $("pf-bio").hidden = !pl.bio;
 
-  // ---- stats ----
-  var cell = function (label, st) {
-    var pc = st.p ? Math.round(st.w / st.p * 100) + "%" : "–";
-    return '<div class="pf-c"><b>' + pc + '</b><span>' + label + '</span><small>' + st.w + " won of " + st.p + "</small></div>";
-  };
+  // ---- stats: yellow ball = won, red ball = lost, black 8 ball = the headline ----
   var sA = K.statsFor(pl, "A"), sS = K.statsFor(pl, "S"), sD = K.statsFor(pl, "D");
-  var form = sA.form.slice(-8).map(function (x) { return '<i class="' + (x === "W" ? "w" : "l") + '" title="' + (x === "W" ? "Won" : "Lost") + '"></i>'; }).join("");
-  $("pf-stats").innerHTML = (sA.p ? cell("All frames", sA) + cell("Singles", sS) + cell("Doubles", sD) +
-    '<div class="pf-c pf-form"><span class="form">' + form + "</span><span>Recent form</span></div>" : '<p class="sub">Yet to play.</p>');
+  var pc = function (st) { return st.p ? Math.round(st.w / st.p * 100) : 0; };
+  var pb = function (r, cls) { return '<span class="pb ' + (r === "W" ? "pb-y" : "pb-r") + (cls ? " " + cls : "") + '" title="' + (r === "W" ? "Won" : "Lost") + '"></span>'; };
+  var key = function (extra) {
+    return '<p class="g-key"><span class="g-k">' + pb("W", "pb-s") + " Won</span><span class=\"g-k\">" + pb("L", "pb-s") + " Lost</span>" + (extra ? '<span class="g-k">' + extra + "</span>" : "") + "</p>";
+  };
+  var cue = function (label, st) {
+    if (!st.p) return '<div class="cue-row"><div class="cue-h"><b>' + label + '</b><span>No frames yet</span></div><div class="cue"><i class="cue-tip"></i><div class="cue-body"><em class="cue-empty"></em></div></div></div>';
+    var lost = st.p - st.w, w = pc(st);
+    return '<div class="cue-row"><div class="cue-h"><b>' + label + '</b><span>' + st.w + " won out of " + st.p + "</span></div>" +
+      '<div class="cue"><i class="cue-tip"></i><div class="cue-body">' +
+      (st.w ? '<em class="cue-y" style="flex:' + st.w + '">' + st.w + "</em>" : "") +
+      (lost ? '<em class="cue-r" style="flex:' + lost + '">' + lost + "</em>" : "") +
+      '</div></div></div>';
+  };
+  if (!sA.p) {
+    $("pf-stats").innerHTML = '<p class="sub">Yet to play.</p>';
+  } else {
+    var rack = sA.form.map(function (r) { return pb(r); }).join("");
+    $("pf-stats").innerHTML =
+      '<div class="g-head"><div class="g-8"><span class="g-8n"><b>' + pc(sA) + '%</b></span></div>' +
+      '<div class="g-8t"><b>' + sA.w + " won out of " + sA.p + '</b><span>frames played this season. The higher the better.</span></div></div>' +
+      '<div class="g-card"><h3 class="g-t">Every frame, oldest to newest</h3><div class="g-rack">' + rack + '</div>' +
+      key() + "</div>" +
+      '<div class="g-card"><h3 class="g-t">Singles and doubles</h3>' + cue("Singles", sS) + cue("Doubles", sD) +
+      key("The longer the yellow, the better.") + "</div>";
+  }
 
   // ---- match by match ----
   var fx = {};
@@ -34,7 +53,7 @@
     var f = fx[r.wk], vs = pl.vs && pl.vs[r.wk + r.t];
     var opp = f ? esc(f.opp) + (f.venue === "home" ? " (home)" : f.venue === "away" ? " (away)" : "") : "";
     return '<tr><td class="c-name">Week ' + r.wk + '</td><td class="c-name">' + opp + (vs ? "<small>v " + esc(vs) + "</small>" : "") + "</td>" +
-      "<td>" + (r.t === "S" ? "Singles" : "Doubles") + '</td><td class="' + (r.r === "W" ? "pf-w" : "pf-l") + '">' + (r.r === "W" ? "Won" : "Lost") + "</td></tr>";
+      "<td>" + (r.t === "S" ? "Singles" : "Doubles") + '</td><td class="' + (r.r === "W" ? "pf-w" : "pf-l") + '">' + pb(r.r, "pb-s") + " " + (r.r === "W" ? "Won" : "Lost") + "</td></tr>";
   }).join("");
   $("pf-hist-note").textContent = rows.length ? "Who each player beat or lost to is filled in from the score sheets, starting with week 8." : "";
 
