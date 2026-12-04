@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+  <meta name="google" content="notranslate">
+  <title>Player · Royal Dix</title>
+  <meta name="description" content="The Royal Dix squad.">
+  <meta name="theme-color" content="#0a2f21">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="team">
+
+<header class="topbar" id="topbar"></header>
+
+<main>
+
+  <section class="block" id="profile" aria-labelledby="pf-h">
+    <p class="pf-back"><a href="team.html">‹ Our team</a></p>
+    <div class="pf-top">
+      <div class="pf-photo" id="pf-photo"></div>
+      <div class="pf-id">
+        <div id="pf-ball"></div>
+        <h2 id="pf-h"></h2>
+        <p class="sub" id="pf-role"></p>
+      </div>
+    </div>
+    <div class="pf-up">
+      <label class="pf-btn"><input type="file" id="pf-file" accept="image/*" hidden><span id="pf-btn-t">Add photo</span></label>
+      <div class="pf-pane" id="pf-code" hidden><input type="password" id="pf-codein" autocomplete="off" placeholder="Team code" aria-label="Team code"><button type="button" id="pf-codego">Use code</button></div>
+      <p class="up-msg" id="pf-msg" role="status"></p>
+    </div>
+    <p class="pf-bio" id="pf-bio"></p>
+
+    <div class="pf-stats" id="pf-stats"></div>
+
+    <h3 class="pf-h3">Match by match</h3>
+    <div class="chalkboard"><div class="scroll">
+      <table class="league pf-hist"><thead><tr>
+        <th class="c-name" scope="col">Week</th><th class="c-name" scope="col">Against</th><th scope="col">Frame</th><th scope="col">Result</th>
+      </tr></thead><tbody id="pf-hist"></tbody></table>
+    </div></div>
+    <p class="sub" id="pf-hist-note"></p>
+  </section>
+
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="data/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>

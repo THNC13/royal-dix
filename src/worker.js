@@ -2,6 +2,7 @@
 // Only /api/* runs code (rules assistant, photo album); every other request is answered with the site's files.
 import { onRequestPost } from "../functions/api/ask.js";
 import { handlePhotos } from "./photos.js";
+import { handleAvatars } from "./avatars.js";
 
 export default {
   async fetch(request, env) {
@@ -14,6 +15,9 @@ export default {
     }
     if (url.pathname === "/api/photos" || url.pathname.startsWith("/api/photos/")) {
       return handlePhotos(request, env, url);
+    }
+    if (url.pathname === "/api/avatars" || url.pathname.startsWith("/api/avatars/")) {
+      return handleAvatars(request, env, url);
     }
     return env.ASSETS.fetch(request);
   }

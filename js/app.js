@@ -18,7 +18,7 @@
   };
   var nameCell = function (r) {
     var p = r.team === D.team ? ourPlayer(r.name) : null;
-    return p ? '<a class="pl-link" href="players.html#pl-' + p.ball + '">' + esc(r.name) + "</a>" : esc(r.name);
+    return p ? '<a class="pl-link" href="player.html?b=' + p.ball + '">' + esc(r.name) + "</a>" : esc(r.name);
   };
 
 // ---------- Where teams sit ----------
@@ -210,11 +210,24 @@
       var sS = statsFor(p, "S"), sD = statsFor(p, "D");
       var line = (sS.p + sD.p) === 0 ? "Yet to play" :
         "<span>Singles " + sS.w + "/" + sS.p + "</span><span>Doubles " + sD.w + "/" + sD.p + "</span>";
-      return '<div class="rb">' + ball(n) +
+      return '<a class="rb" href="player.html?b=' + n + '" data-b="' + n + '">' + ball(n) +
         '<div class="nm">' + esc(p.name) + (p.captain ? "<small>Captain</small>" : "") + "</div>" +
-        '<div class="st">' + line + "</div></div>";
+        '<div class="st">' + line + "</div></a>";
     }).join("") + "</div>";
   }).join("");
+  // The pool ball stays until a player adds their own photo
+  fetch("/api/avatars", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.avatars) return;
+    Object.keys(d.avatars).forEach(function (n) {
+      var tile = document.querySelector('.rb[data-b="' + n + '"]'), b = tile && tile.querySelector(".ball");
+      if (!b) return;
+      var img = document.createElement("img");
+      img.className = "rb-photo"; img.alt = ""; img.loading = "lazy";
+      img.src = "/api/avatars/" + n + "?v=" + d.avatars[n];
+      img.onerror = function () { img.replaceWith(b); };
+      b.replaceWith(img);
+    });
+  }).catch(function () {});
 
   }
 

@@ -42,17 +42,17 @@ window.RD = {
   // e.g. "3S-W" = won their week 3 singles frame, "3D-L" = lost their week 3 doubles frame.
   // The site works out played / won / win % / form from this list.
   players: [
-    { ball: 1, name: "Tom",    full: "Tom Hughes",     captain: true, results: ["1S-W","1D-L","2S-W","2D-W","3S-L","5S-L","5D-W","6D-L","7S-W","7D-W","8S-W","8D-W"] },
+    { ball: 1, name: "Tom",    full: "Tom Hughes",     captain: true, results: ["1S-W","1D-L","2S-W","2D-W","3S-L","5S-L","5D-W","6D-L","7S-W","7D-W","8S-W","8D-W"], vs: { "8S": "Geoff Pease", "8D": "Wendy Witney & Geoff Pease" } },
     { ball: 2, name: "Nic",    full: "Nic Light",      results: ["1S-L","1D-W","2S-W","2D-W","3S-W","3D-L","5S-W","5D-W","6S-L","6D-L","7S-L","7D-W"] },
     { ball: 3, name: "Dave",   results: ["3S-W","3D-W","5S-W","6S-W","6D-W","7S-L","7D-L"] },
-    { ball: 4, name: "Darren", full: "Darren Baillie", results: ["1S-W","1D-W","2S-W","2D-W","5S-W","7S-W","7D-W","8S-L","8D-W"] },
+    { ball: 4, name: "Darren", full: "Darren Baillie", results: ["1S-W","1D-W","2S-W","2D-W","5S-W","7S-W","7D-W","8S-L","8D-W"], vs: { "8S": "Graham Cox", "8D": "Wendy Witney & Geoff Pease" } },
     { ball: 5, name: "Ron",    results: [] },
-    { ball: 6, name: "Göran",  full: "Göran Nielsen",  results: ["1S-L","1D-L","2S-L","2D-W","3S-L","5D-L","6S-W","7S-L","8S-W","8D-L"] },
-    { ball: 7, name: "Bob",    full: "Bob Whelan",     results: ["1S-W","1D-L","2S-W","2D-W","3S-L","3D-L","5S-L","5D-W","6S-L","6D-L","7S-L","7D-L","8S-W","8D-L"] },
+    { ball: 6, name: "Göran",  full: "Göran Nielsen",  results: ["1S-L","1D-L","2S-L","2D-W","3S-L","5D-L","6S-W","7S-L","8S-W","8D-L"], vs: { "8S": "Wendy Witney", "8D": "Alan Craine & Graham Cox" } },
+    { ball: 7, name: "Bob",    full: "Bob Whelan",     results: ["1S-W","1D-L","2S-W","2D-W","3S-L","3D-L","5S-L","5D-W","6S-L","6D-L","7S-L","7D-L","8S-W","8D-L"], vs: { "8S": "Ash Melvin", "8D": "Alan Craine & Graham Cox" } },
     { ball: 8, name: "Michel", full: "Michel Catozzi", results: ["1S-L","1D-L","2S-W","2D-W","3S-W","3D-W","5S-L","5D-W","6S-W","6D-W"] },
     { ball: 9, name: "Alan",   results: [] },
-    { ball: 11, name: "Alvaro", results: ["3D-L","5D-L","7D-W","8S-L","8D-L"] },
-    { ball: 12, name: "Ana",    results: ["3D-L","6S-L","6D-L","8S-W","8D-L"] }
+    { ball: 11, name: "Alvaro", results: ["3D-L","5D-L","7D-W","8S-L","8D-L"], vs: { "8S": "Alan Craine", "8D": "Paul Stedman & Ash Melvin" } },
+    { ball: 12, name: "Ana",    results: ["3D-L","6S-L","6D-L","8S-W","8D-L"], vs: { "8S": "Paul Stedman", "8D": "Paul Stedman & Ash Melvin" } }
   ],
 
   // ---------- OFFICIAL LEAGUE PLAYER RANKING ----------
