@@ -625,3 +625,6 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .tm-tbl .c-pts { font-size: 18px; }
 .tm-tbl tbody tr { border-bottom: 1px dashed var(--slate-line); }
 .tm-note, .tm-none { margin: 8px 0 0; color: var(--chalk-dim); font-size: 14px; }
+.pl-link { color: var(--brass-hi); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
+.pl-link:hover, .pl-link:focus-visible { text-decoration-style: solid; }
+tr.pl-focus { background: linear-gradient(90deg, rgba(210,166,74,.28), rgba(210,166,74,.06)); box-shadow: inset 4px 0 0 var(--brass); }

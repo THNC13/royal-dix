@@ -5,6 +5,21 @@
   var today = K.today, dayMs = K.dayMs, dateOf = K.dateOf, playable = K.playable;
   var ordinal = K.ordinal, rowOf = K.rowOf, plural = K.plural;
   var us = rowOf(D.team);
+  // Our own player (squad entry) for a name from the league ranking, so it can link to their profile
+  var plNorm = function (x) { return String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); };
+  var ourPlayer = function (name) {
+    var n = plNorm(name), f = n.split(/\s+/)[0], hit = null;
+    D.players.forEach(function (p) {
+      if (hit) return;
+      if ((p.full && plNorm(p.full) === n) || plNorm(p.name) === n) hit = p;
+    });
+    if (!hit) D.players.forEach(function (p) { if (!hit && plNorm(p.name) === f) hit = p; });
+    return hit;
+  };
+  var nameCell = function (r) {
+    var p = r.team === D.team ? ourPlayer(r.name) : null;
+    return p ? '<a class="pl-link" href="players.html#pl-' + p.ball + '">' + esc(r.name) + "</a>" : esc(r.name);
+  };
 
 // ---------- Where teams sit ----------
 
@@ -77,7 +92,7 @@
       var form = r.form.slice(-5).map(function (x) {
         return '<i class="' + (x === "W" ? "w" : "l") + '" title="' + (x === "W" ? "Won" : "Lost") + '"></i>';
       }).join("");
-      return '<tr class="' + (i === 0 && pc !== null ? "first" : "") + '">' +
+      return '<tr id="pl-' + pl.ball + '" class="' + (i === 0 && pc !== null ? "first" : "") + '">' +
         '<td class="pos c-pos">' + (pc !== null ? i + 1 : "–") + "</td>" +
         '<td class="c-name"><span class="player">' + ball(pl.ball) + "<span>" + esc(pl.name) + "</span>" +
           (pl.captain ? '<span class="cap">Captain</span>' : "") + "</span></td>" +
@@ -89,7 +104,16 @@
   document.querySelectorAll(".seg button").forEach(function (btn) {
     btn.addEventListener("click", function () { renderPlayers(btn.getAttribute("data-view")); });
   });
-  renderPlayers("S");
+  // Arriving from a team list (players.html#pl-N): show every frame and highlight that player
+  var hashBall = /^#pl-(\d+)$/.exec(location.hash || "");
+  renderPlayers(hashBall ? "A" : "S");
+  if (hashBall) {
+    var hl = document.getElementById("pl-" + hashBall[1]);
+    if (hl) {
+      hl.classList.add("pl-focus");
+      setTimeout(function () { hl.scrollIntoView({ block: "center", behavior: "smooth" }); }, 100);
+    }
+  }
 
   }
 
@@ -120,7 +144,7 @@
     return '<table class="tm-tbl"><thead><tr><th class="c-name" scope="col">Player</th><th scope="col">Played</th><th scope="col">Wins</th><th scope="col">Win %</th></tr></thead><tbody>' +
       rows.map(function (r) {
         var pc = r.gp > 0 ? Math.round((r.w / r.gp) * 100) + "%" : "–";
-        return '<tr><td class="c-name">' + esc(r.name) + "</td><td>" + r.gp + "</td><td>" + r.w + '</td><td class="c-pts">' + pc + "</td></tr>";
+        return '<tr><td class="c-name">' + nameCell(r) + "</td><td>" + r.gp + "</td><td>" + r.w + '</td><td class="c-pts">' + pc + "</td></tr>";
       }).join("") + '</tbody></table><p class="tm-note">Singles frames only' + (D.leagueRanking && D.leagueRanking.afterWeek ? ", after week " + D.leagueRanking.afterWeek : "") + ".</p>";
   };
   $("league-body").addEventListener("click", function (e) {
@@ -204,7 +228,7 @@
     $("lr-body").innerHTML = lrRows.map(function (r, i) {
       var pc = r.gp > 0 ? Math.round((r.w / r.gp) * 100) + "%" : "–";
       return '<tr class="' + (r.team === D.team ? "us" : "") + '"><td class="pos c-pos">' + (i + 1) + '</td>' +
-        '<td class="c-name">' + esc(r.name) + '</td><td class="c-name hide-s">' + esc(r.team || "") + "</td>" +
+        '<td class="c-name">' + nameCell(r) + '</td><td class="c-name hide-s">' + esc(r.team || "") + "</td>" +
         "<td>" + r.gp + "</td><td>" + r.w + '</td><td class="c-pts">' + pc + "</td></tr>";
     }).join("");
   } else {
