@@ -223,4 +223,15 @@
       }, page === "home" ? 4300 : 600);
     }
   }
+
+  // ----- December theme (all of December, Madrid time; ?xmas=1 previews it, ?xmas=0 turns it off) -----
+  try {
+    var q = /[?&]xmas=([01])/.exec(location.search || "");
+    var mo = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", month: "numeric" }).format(new Date());
+    if (q ? q[1] === "1" : String(mo) === "12") {
+      var xs = document.createElement("script");
+      xs.src = "js/xmas.js"; xs.async = true;
+      document.body.appendChild(xs);
+    }
+  } catch (e) {}
 })();

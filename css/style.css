@@ -653,3 +653,19 @@ a.rb:hover .nm, a.rb:focus-visible .nm { color: var(--brass-hi); }
 .pf-hist td small { display: block; color: var(--chalk-dim); font-size: 14px; }
 .pf-w { color: #7fd48a; font-weight: 600; } .pf-l { color: #e58b8b; font-weight: 600; }
 .pf-pane[hidden] { display: none; }
+
+/* ===== December theme (only active when js/xmas.js has run) ===== */
+.xmas-on { --xm-red: #c8323a; --xm-green: #1f8a4c; }
+.xmas-on .topbar { position: relative; }
+.xm-lights { position: absolute; left: 0; right: 0; bottom: -14px; height: 22px; display: flex; justify-content: space-around; pointer-events: none; z-index: 5; overflow: hidden;
+  background: linear-gradient(#0000 0 0), radial-gradient(ellipse at 50% -40%, transparent 55%, transparent 56%); }
+.xm-lights::before { content: ""; position: absolute; left: -2%; right: -2%; top: -9px; height: 16px; border-bottom: 2px solid #2a3b33; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.xm-lights i { position: relative; top: 4px; width: 8px; height: 12px; border-radius: 50% 50% 55% 55%; background: var(--c); box-shadow: 0 0 10px 3px var(--c); animation: xm-tw 2.4s ease-in-out infinite; animation-delay: var(--d); }
+.xm-lights i:nth-child(even) { top: 9px; }
+@keyframes xm-tw { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.xm-hat { position: absolute; left: -6px; top: -14px; transform: rotate(-14deg); pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+.xm-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+.xmas-on .block-head h2::after { content: " 🎄"; font-size: .7em; }
+.xmas-on .chalkboard { box-shadow: 0 0 0 3px var(--xm-red), 0 0 0 6px rgba(255,255,255,.15), 0 14px 30px rgba(0,0,0,.45); }
+.xm-greet { margin: 0 0 12px; text-align: center; font-family: var(--display); font-size: 20px; color: #ffd9d9; text-shadow: 0 0 12px rgba(200,50,58,.7); }
+@media (prefers-reduced-motion: reduce) { .xm-lights i { animation: none; } }
