@@ -103,11 +103,41 @@
   $("league-body").innerHTML = league.map(function (t, i) {
     var diff = t.f - t.a;
     return '<tr class="' + (t.us ? "us" : "") + '">' +
-      '<td class="pos c-pos">' + (i + 1) + '</td><td class="c-name">' + esc(t.team) + "</td>" +
+      '<td class="pos c-pos">' + (i + 1) + '</td><td class="c-name"><button type="button" class="tm-btn" aria-expanded="false" data-team="' + esc(t.team) + '">' + esc(t.team) + '<span class="tm-car" aria-hidden="true"></span></button></td>' +
       "<td>" + t.p + "</td><td>" + t.w + "</td><td>" + t.l + "</td>" +
       '<td class="hide-s">' + t.f + '</td><td class="hide-s">' + t.a + "</td>" +
       "<td>" + (diff > 0 ? "+" : "") + diff + '</td><td class="c-pts">' + t.pts + "</td></tr>";
   }).join("");
+
+  // Tap a team to show its players (singles frames, from the player ranking)
+  var teamPlayers = function (team) {
+    var rows = ((D.leagueRanking && D.leagueRanking.rows) || []).filter(function (r) { return r.team === team; });
+    rows.sort(function (a, b) {
+      var pa = a.gp ? a.w / a.gp : 0, pb = b.gp ? b.w / b.gp : 0;
+      return pb - pa || b.w - a.w || b.gp - a.gp || (a.name < b.name ? -1 : 1);
+    });
+    if (!rows.length) return '<p class="tm-none">No player results yet.</p>';
+    return '<table class="tm-tbl"><thead><tr><th class="c-name" scope="col">Player</th><th scope="col">Played</th><th scope="col">Wins</th><th scope="col">Win %</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var pc = r.gp > 0 ? Math.round((r.w / r.gp) * 100) + "%" : "–";
+        return '<tr><td class="c-name">' + esc(r.name) + "</td><td>" + r.gp + "</td><td>" + r.w + '</td><td class="c-pts">' + pc + "</td></tr>";
+      }).join("") + '</tbody></table><p class="tm-note">Singles frames only' + (D.leagueRanking && D.leagueRanking.afterWeek ? ", after week " + D.leagueRanking.afterWeek : "") + ".</p>";
+  };
+  $("league-body").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".tm-btn") : null;
+    if (!b) return;
+    var tr = b.closest("tr"), next = tr.nextElementSibling;
+    if (next && next.classList.contains("tm-detail")) {
+      next.parentNode.removeChild(next);
+      b.setAttribute("aria-expanded", "false");
+      return;
+    }
+    var d = document.createElement("tr");
+    d.className = "tm-detail";
+    d.innerHTML = '<td colspan="9">' + teamPlayers(b.getAttribute("data-team")) + "</td>";
+    tr.parentNode.insertBefore(d, tr.nextSibling);
+    b.setAttribute("aria-expanded", "true");
+  });
 
   }
 

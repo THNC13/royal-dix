@@ -58,7 +58,7 @@
     "Pos": "Pos", "Player": "Jugador", "P": "PJ", "W": "PG", "L": "PP", "F": "PF", "A": "PC", "Gp": "PJ", "Win %": "% vict.", "Form": "Forma", "Pts": "Pts", "Team": "Equipo",
     "Frames played": "Partidas jugadas", "Frames won": "Partidas ganadas", "Frames lost": "Partidas perdidas", "Ranking games played": "Partidas de ranking jugadas", "Games won": "Partidas ganadas",
     "Matches played": "Partidos jugados", "Matches won": "Partidos ganados", "Matches lost": "Partidos perdidos", "Frames for": "Partidas a favor", "Frames against": "Partidas en contra", "Frame difference": "Diferencia de partidas",
-    "Captain": "Capitán", "Won": "Ganada", "Lost": "Perdida",
+    "Played": "Jugadas", "Wins": "Victorias", "No player results yet.": "Aún no hay resultados de jugadores.", "Captain": "Capitán", "Won": "Ganada", "Lost": "Perdida",
 
     // league
     "League ranking": "Ranking de la liga", "League table": "Clasificación",
@@ -173,6 +173,7 @@
     [/^Checking the rules…$/, "Consultando las reglas…"],
     // league names and sentences with a date or week in them
     [/\. Includes Royal Dix v Penguin Potters, Royal Oak v Wobbly Dix and Boulevard v Smokeys Men from week 8\. The other week 8 results will follow/, ". Incluye el Royal Dix v Penguin Potters, el Royal Oak v Wobbly Dix y el Boulevard v Smokeys Men de la semana 8. El resto de resultados de la semana 8 se añadirán pronto"],
+    [/^Singles frames only, after week (\d+)\.$/, "Solo partidas individuales, tras la semana $1."],
     [/\. Includes Royal Dix v El Barquito from week 7\. The other week 7 results will follow/, ". Incluye el Royal Dix v El Barquito de la semana 7. El resto de resultados de la semana 7 se añadirán pronto"],
     [/\. Includes Smokeys Men v Royal Dix from week 6\. The other week 6 results will follow/, ". Incluye el Smokeys Men v Royal Dix de la semana 6. El resto de resultados de la semana 6 se añadirán pronto"],
     [/Econ Winter Pool League/g, "Liga de Pool de Invierno Econ"],
