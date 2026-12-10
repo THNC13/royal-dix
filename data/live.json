@@ -4,7 +4,7 @@
   "date": "2026-12-10",
   "opp": "Smokeys Hot Shotz",
   "venue": "home",
-  "status": "Singles 4 in play",
+  "status": "Full time",
   "start": "2026-12-10T20:30:00+01:00",
   "frames": [
     {
@@ -29,38 +29,38 @@
       "label": "Singles 4",
       "us": "Nic Light",
       "them": "Sue Dow",
-      "r": "live"
+      "r": "W"
     },
     {
       "label": "Singles 5",
       "us": "Tom Hughes",
       "them": "Nancy Hovik",
-      "r": ""
+      "r": "W"
     },
     {
       "label": "Singles 6",
       "us": "Álvaro Jimenez",
       "them": "Mia Ahrentorp",
-      "r": ""
+      "r": "W"
     },
     {
       "label": "Doubles 1",
-      "us": "",
-      "them": "",
-      "r": ""
+      "us": "Michel Catozzi & Nic Light",
+      "them": "Mia Ahrentorp & Vera Wubs",
+      "r": "W"
     },
     {
       "label": "Doubles 2",
-      "us": "",
-      "them": "",
-      "r": ""
+      "us": "Ana Ramos & Darren Baillie",
+      "them": "Nasrin Bijvoets & Nancy Hovik",
+      "r": "W"
     },
     {
       "label": "Doubles 3",
-      "us": "",
-      "them": "",
-      "r": ""
+      "us": "Tom Hughes & Álvaro Jimenez",
+      "them": "Edmee De Jong & Sue Dow",
+      "r": "W"
     }
   ],
-  "updated": "2026-12-10T21:11"
+  "updated": "2026-12-10T23:54"
 }

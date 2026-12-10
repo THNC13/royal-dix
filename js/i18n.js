@@ -172,6 +172,7 @@
     [/^(\d+) photos added!$/, "¡$1 fotos añadidas!"], [/^Adding photo (\d+) of (\d+)…$/, "Añadiendo foto $1 de $2…"],
     [/^Checking the rules…$/, "Consultando las reglas…"],
     // league names and sentences with a date or week in them
+    [/\. Includes Royal Dix v Smokeys Hot Shotz from week 9\. The other week 9 results will follow/, ". Incluye el Royal Dix v Smokeys Hot Shotz de la semana 9. El resto de resultados de la semana 9 se añadirán pronto"],
     [/\. Includes Royal Dix v Penguin Potters, Royal Oak v Wobbly Dix and Boulevard v Smokeys Men from week 8\. The other week 8 results will follow/, ". Incluye el Royal Dix v Penguin Potters, el Royal Oak v Wobbly Dix y el Boulevard v Smokeys Men de la semana 8. El resto de resultados de la semana 8 se añadirán pronto"],
     [/^(\d+) won out of (\d+)$/, "$1 ganadas de $2"],
     [/^Week (\d+)$/, "Semana $1"], [/^(\d+) won of (\d+)$/, "$1 de $2 ganadas"],

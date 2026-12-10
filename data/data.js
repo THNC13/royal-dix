@@ -10,8 +10,9 @@ window.RD = {
   team: "Royal Dix",
   leagueName: "Econ Winter Pool League",
   season: "2026/27",
-  lastUpdated: "2026-12-03",
+  lastUpdated: "2026-12-10",
   leagueAfterWeek: 8,
+  leaguePartial: "Includes Royal Dix v Smokeys Hot Shotz from week 9. The other week 9 results will follow",
 
   // ---------- LEAGUE TABLE ----------
   // Keep rows in the same order as the official table (the site does not re-sort).
@@ -21,13 +22,13 @@ window.RD = {
     { team: "Royal Oak",               p: 8, w: 7, l: 1, f: 52, a: 20, pts: 59 },
     { team: "Smokeys Men",             p: 8, w: 7, l: 1, f: 50, a: 22, pts: 57 },
     { team: "El Barquito",             p: 7, w: 6, l: 1, f: 41, a: 22, pts: 47 },
+    { team: "Royal Dix",               p: 8, w: 4, l: 4, f: 42, a: 30, pts: 46, us: true },
     { team: "Churchills",              p: 7, w: 5, l: 2, f: 40, a: 23, pts: 45 },
-    { team: "Royal Dix",               p: 7, w: 3, l: 4, f: 34, a: 29, pts: 37, us: true },
     { team: "Boulevard",               p: 8, w: 3, l: 5, f: 33, a: 39, pts: 36 },
     { team: "Penguin Potters",         p: 7, w: 3, l: 4, f: 30, a: 33, pts: 33 },
     { team: "Wobbly Dix",              p: 7, w: 3, l: 4, f: 29, a: 34, pts: 32 },
     { team: "Captain 'N",              p: 7, w: 2, l: 5, f: 24, a: 39, pts: 26 },
-    { team: "Smokeys Hot Shotz",       p: 7, w: 1, l: 6, f: 14, a: 49, pts: 15 },
+    { team: "Smokeys Hot Shotz",       p: 8, w: 1, l: 7, f: 15, a: 57, pts: 16 },
     { team: "Churchills Pink Ladies",  p: 7, w: 0, l: 7, f: 13, a: 50, pts: 13 }
   ],
 
@@ -42,17 +43,17 @@ window.RD = {
   // e.g. "3S-W" = won their week 3 singles frame, "3D-L" = lost their week 3 doubles frame.
   // The site works out played / won / win % / form from this list.
   players: [
-    { ball: 1, name: "Tom",    full: "Tom Hughes",     captain: true, results: ["1S-W","1D-L","2S-W","2D-W","3S-L","5S-L","5D-W","6D-L","7S-W","7D-W","8S-W","8D-W"], vs: { "8S": "Geoff Pease", "8D": "Wendy Witney & Geoff Pease" } },
-    { ball: 2, name: "Nic",    full: "Nic Light",      results: ["1S-L","1D-W","2S-W","2D-W","3S-W","3D-L","5S-W","5D-W","6S-L","6D-L","7S-L","7D-W"] },
+    { ball: 1, name: "Tom",    full: "Tom Hughes",     captain: true, results: ["1S-W","1D-L","2S-W","2D-W","3S-L","5S-L","5D-W","6D-L","7S-W","7D-W","8S-W","8D-W","9S-W","9D-W"], vs: { "8S": "Geoff Pease", "8D": "Wendy Witney & Geoff Pease", "9S": "Nancy Hovik", "9D": "Edmee De Jong & Sue Dow" } },
+    { ball: 2, name: "Nic",    full: "Nic Light",      results: ["1S-L","1D-W","2S-W","2D-W","3S-W","3D-L","5S-W","5D-W","6S-L","6D-L","7S-L","7D-W","9S-W","9D-W"], vs: { "9S": "Sue Dow", "9D": "Mia Ahrentorp & Vera Wubs" } },
     { ball: 3, name: "Dave",   results: ["3S-W","3D-W","5S-W","6S-W","6D-W","7S-L","7D-L"] },
-    { ball: 4, name: "Darren", full: "Darren Baillie", results: ["1S-W","1D-W","2S-W","2D-W","5S-W","7S-W","7D-W","8S-L","8D-W"], vs: { "8S": "Graham Cox", "8D": "Wendy Witney & Geoff Pease" } },
+    { ball: 4, name: "Darren", full: "Darren Baillie", results: ["1S-W","1D-W","2S-W","2D-W","5S-W","7S-W","7D-W","8S-L","8D-W","9S-W","9D-W"], vs: { "8S": "Graham Cox", "8D": "Wendy Witney & Geoff Pease", "9S": "Vera Wubs", "9D": "Nasrin Bijvoets & Nancy Hovik" } },
     { ball: 5, name: "Ron",    results: [] },
-    { ball: 6, name: "Göran",  full: "Göran Nielsen",  results: ["1S-L","1D-L","2S-L","2D-W","3S-L","5D-L","6S-W","7S-L","8S-W","8D-L"], vs: { "8S": "Wendy Witney", "8D": "Alan Craine & Graham Cox" } },
+    { ball: 6, name: "Göran",  full: "Göran Nielsen",  results: ["1S-L","1D-L","2S-L","2D-W","3S-L","5D-L","6S-W","7S-L","8S-W","8D-L","9S-L"], vs: { "8S": "Wendy Witney", "8D": "Alan Craine & Graham Cox", "9S": "Edmee De Jong" } },
     { ball: 7, name: "Bob",    full: "Bob Whelan",     results: ["1S-W","1D-L","2S-W","2D-W","3S-L","3D-L","5S-L","5D-W","6S-L","6D-L","7S-L","7D-L","8S-W","8D-L"], vs: { "8S": "Ash Melvin", "8D": "Alan Craine & Graham Cox" } },
-    { ball: 8, name: "Michel", full: "Michel Catozzi", results: ["1S-L","1D-L","2S-W","2D-W","3S-W","3D-W","5S-L","5D-W","6S-W","6D-W"] },
+    { ball: 8, name: "Michel", full: "Michel Catozzi", results: ["1S-L","1D-L","2S-W","2D-W","3S-W","3D-W","5S-L","5D-W","6S-W","6D-W","9S-W","9D-W"], vs: { "9S": "Nasrin Bijvoets", "9D": "Mia Ahrentorp & Vera Wubs" } },
     { ball: 9, name: "Alan",   results: [] },
-    { ball: 11, name: "Alvaro", results: ["3D-L","5D-L","7D-W","8S-L","8D-L"], vs: { "8S": "Alan Craine", "8D": "Paul Stedman & Ash Melvin" } },
-    { ball: 12, name: "Ana",    results: ["3D-L","6S-L","6D-L","8S-W","8D-L"], vs: { "8S": "Paul Stedman", "8D": "Paul Stedman & Ash Melvin" } }
+    { ball: 11, name: "Alvaro", results: ["3D-L","5D-L","7D-W","8S-L","8D-L","9S-W","9D-W"], vs: { "8S": "Alan Craine", "8D": "Paul Stedman & Ash Melvin", "9S": "Mia Ahrentorp", "9D": "Edmee De Jong & Sue Dow" } },
+    { ball: 12, name: "Ana",    results: ["3D-L","6S-L","6D-L","8S-W","8D-L","9D-W"], vs: { "8S": "Paul Stedman", "8D": "Paul Stedman & Ash Melvin", "9D": "Nasrin Bijvoets & Nancy Hovik" } }
   ],
 
   // ---------- OFFICIAL LEAGUE PLAYER RANKING ----------
@@ -191,7 +192,7 @@ window.RD = {
     { wk: "6",     date: "2026-11-19", venue: "away", opp: "Smokeys Men",            result: { us: 4, them: 6 } },
     { wk: "7",     date: "2026-11-26", venue: "home", opp: "El Barquito",            result: { us: 4, them: 6 } },
     { wk: "8",     date: "2026-12-03", venue: "away", opp: "Penguin Potters",        result: { us: 6, them: 4 } },
-    { wk: "9",     date: "2026-12-10", venue: "home", opp: "Smokeys Hot Shotz",      result: null },
+    { wk: "9",     date: "2026-12-10", venue: "home", opp: "Smokeys Hot Shotz",      result: { us: 9, them: 1 } },
     { wk: "10–12", date: "2026-12-17", venue: "break", opp: "Christmas break: 17, 24 and 31 Dec", result: null },
     { wk: "13",    date: "2027-01-07", venue: "home", opp: "Churchills",             result: null },
     { wk: "14",    date: "2027-01-14", venue: "away", opp: "Churchills Pink Ladies", result: null },
