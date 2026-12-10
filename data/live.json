@@ -1,66 +1,66 @@
 {
   "on": true,
-  "wk": 8,
-  "date": "2026-12-03",
-  "opp": "Penguin Potters",
-  "venue": "away",
-  "status": "Full time",
-  "start": "2026-12-03T20:30:00+01:00",
+  "wk": 9,
+  "date": "2026-12-10",
+  "opp": "Smokeys Hot Shotz",
+  "venue": "home",
+  "status": "Singles 1 in play",
+  "start": "2026-12-10T20:30:00+01:00",
   "frames": [
     {
       "label": "Singles 1",
       "us": "Darren Baillie",
-      "them": "Graham Cox",
-      "r": "L"
+      "them": "Vera Wubs",
+      "r": "live"
     },
     {
       "label": "Singles 2",
-      "us": "Bob Whelan",
-      "them": "Ash Melvin",
-      "r": "W"
+      "us": "Göran Nielsen",
+      "them": "Edmee De Jong",
+      "r": ""
     },
     {
       "label": "Singles 3",
-      "us": "Álvaro Jiménez",
-      "them": "Alan Craine",
-      "r": "L"
+      "us": "Michel Catozzi",
+      "them": "Nasrin Bijvoets",
+      "r": ""
     },
     {
       "label": "Singles 4",
-      "us": "Göran Nielsen",
-      "them": "Wendy Witney",
-      "r": "W"
+      "us": "Nic Light",
+      "them": "Sue Dow",
+      "r": ""
     },
     {
       "label": "Singles 5",
-      "us": "Ana Ramos",
-      "them": "Paul Stedman",
-      "r": "W"
+      "us": "Tom Hughes",
+      "them": "Nancy Hovik",
+      "r": ""
     },
     {
       "label": "Singles 6",
-      "us": "Tom Hughes",
-      "them": "Geoff Pease",
-      "r": "W"
+      "us": "Álvaro Jimenez",
+      "them": "Mia Ahrentorp",
+      "r": ""
     },
     {
       "label": "Doubles 1",
-      "us": "Bob Whelan & Göran Nielsen",
-      "them": "Alan Craine & Graham Cox",
-      "r": "L"
+      "us": "",
+      "them": "",
+      "r": ""
     },
     {
       "label": "Doubles 2",
-      "us": "Álvaro Jiménez & Ana Ramos",
-      "them": "Paul Stedman & Ash Melvin",
-      "r": "L"
+      "us": "",
+      "them": "",
+      "r": ""
     },
     {
       "label": "Doubles 3",
-      "us": "Tom Hughes & Darren Baillie",
-      "them": "Wendy Witney & Geoff Pease",
-      "r": "W"
+      "us": "",
+      "them": "",
+      "r": ""
     }
   ],
-  "updated": "2026-12-03T23:27"
+  "updated": "2026-12-10T20:38"
 }
