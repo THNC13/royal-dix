@@ -4,7 +4,7 @@
   "date": "2026-12-10",
   "opp": "Smokeys Hot Shotz",
   "venue": "home",
-  "status": "Singles 3 in play",
+  "status": "Singles 4 in play",
   "start": "2026-12-10T20:30:00+01:00",
   "frames": [
     {
@@ -23,13 +23,13 @@
       "label": "Singles 3",
       "us": "Michel Catozzi",
       "them": "Nasrin Bijvoets",
-      "r": "live"
+      "r": "W"
     },
     {
       "label": "Singles 4",
       "us": "Nic Light",
       "them": "Sue Dow",
-      "r": ""
+      "r": "live"
     },
     {
       "label": "Singles 5",
@@ -62,5 +62,5 @@
       "r": ""
     }
   ],
-  "updated": "2026-12-10T20:57"
+  "updated": "2026-12-10T21:11"
 }
