@@ -4,7 +4,7 @@
   "date": "2026-12-10",
   "opp": "Smokeys Hot Shotz",
   "venue": "home",
-  "status": "Singles 2 in play",
+  "status": "Singles 3 in play",
   "start": "2026-12-10T20:30:00+01:00",
   "frames": [
     {
@@ -17,13 +17,13 @@
       "label": "Singles 2",
       "us": "Göran Nielsen",
       "them": "Edmee De Jong",
-      "r": "live"
+      "r": "L"
     },
     {
       "label": "Singles 3",
       "us": "Michel Catozzi",
       "them": "Nasrin Bijvoets",
-      "r": ""
+      "r": "live"
     },
     {
       "label": "Singles 4",
@@ -62,5 +62,5 @@
       "r": ""
     }
   ],
-  "updated": "2026-12-10T20:40"
+  "updated": "2026-12-10T20:57"
 }
