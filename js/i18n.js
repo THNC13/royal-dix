@@ -176,6 +176,7 @@
     [/\. Includes Royal Dix v Penguin Potters, Royal Oak v Wobbly Dix and Boulevard v Smokeys Men from week 8\. The other week 8 results will follow/, ". Incluye el Royal Dix v Penguin Potters, el Royal Oak v Wobbly Dix y el Boulevard v Smokeys Men de la semana 8. El resto de resultados de la semana 8 se añadirán pronto"],
     [/^(\d+) won out of (\d+)$/, "$1 ganadas de $2"],
     [/^(\d+) won, (\d+) lost$/, "$1 ganadas, $2 perdidas"],
+    [/^Opponents and doubles pairings come from the league's published results\.$/, "Los rivales y las parejas de dobles vienen de los resultados publicados por la liga."],
     [/^Week (\d+)$/, "Semana $1"], [/^(\d+) won of (\d+)$/, "$1 de $2 ganadas"],
     [/^Who each player beat or lost to is filled in from the score sheets, starting with week 8\.$/, "Contra quién ganó o perdió cada jugador se completa con las hojas de resultados, desde la semana 8."],
     [/^Singles frames only, after week (\d+)\.$/, "Solo partidas individuales, tras la semana $1."],

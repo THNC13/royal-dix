@@ -55,7 +55,7 @@
     return '<tr><td class="c-name">Week ' + r.wk + '</td><td class="c-name">' + opp + (vs ? "<small>v " + esc(vs) + "</small>" : "") + "</td>" +
       "<td>" + (r.t === "S" ? "Singles" : "Doubles") + '</td><td class="' + (r.r === "W" ? "pf-w" : "pf-l") + '">' + pb(r.r, "pb-s") + " " + (r.r === "W" ? "Won" : "Lost") + "</td></tr>";
   }).join("");
-  $("pf-hist-note").textContent = rows.length ? "Who each player beat or lost to is filled in from the score sheets, starting with week 8." : "";
+  $("pf-hist-note").textContent = rows.length ? "Opponents and doubles pairings come from the league's published results." : "";
 
   // ---- photo ----
   var say = function (t, bad) { $("pf-msg").textContent = t || ""; $("pf-msg").className = "up-msg" + (bad ? " bad" : ""); };
