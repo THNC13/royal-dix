@@ -708,3 +708,19 @@ a.rb:hover .nm, a.rb:focus-visible .nm { color: var(--brass-hi); }
 .form .pb { margin-right: 3px; }
 .pct .mcue { min-width: 64px; width: 64px; }
 @media (max-width: 560px) { .pct .mcue { display: none; } }
+
+/* Fixtures: tap a played match to see who won each frame */
+.fx.fx-tap { cursor: pointer; opacity: 1; }
+.fx.fx-tap:hover { background: #f3ead2; }
+.fx.fx-tap:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.fx-car { width: 9px; height: 9px; border-right: 2px solid var(--felt); border-bottom: 2px solid var(--felt); transform: rotate(45deg) translateY(-2px); transition: transform .15s; justify-self: end; }
+.fx.fx-tap[aria-expanded="true"] .fx-car { transform: rotate(-135deg); }
+.fx-det { grid-column: 1 / -1; border-top: 1px dashed rgba(0,0,0,.3); padding-top: 10px; cursor: default; }
+.fd h4 { margin: 8px 0 4px; font-family: var(--cond); font-size: 18px; color: var(--felt); display: flex; justify-content: space-between; gap: 10px; }
+.fd h4 span { font-weight: 600; color: #5d5742; font-size: 16px; }
+.fd ul { list-style: none; margin: 0; padding: 0; }
+.fd li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(0,0,0,.1); font-size: 17px; }
+.fd .fd-n { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fd small { flex-basis: 100%; margin-left: 24px; color: #5d5742; font-size: 14px; }
+.fd .fd-r { font-family: var(--cond); font-weight: 700; } .fd .fd-r.w { color: #12713a; } .fd .fd-r.l { color: var(--claret); }
+@media (max-width: 560px) { .fx-car { grid-column: 3; grid-row: 1; } }

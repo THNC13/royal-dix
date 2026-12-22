@@ -172,6 +172,57 @@
     var r = playable(f) ? rowOf(f.opp) : null;
     return r ? "<small>" + ordinal(r.pos) + " in the league · " + r.t.pts + " pts</small>" : "";
   };
+  // Per-player results for a played week, built from each player's results (and who they faced, where known)
+  var matchDetail = function (wk) {
+    var S = [], Dg = [];
+    D.players.forEach(function (p) {
+      var nm = p.full || p.name;
+      (p.results || []).forEach(function (x) {
+        var m = /^(\d+)([SD])-([WL])$/.exec(x);
+        if (!m || m[1] !== String(wk)) return;
+        var vs = p.vs && p.vs[m[1] + m[2]];
+        (m[2] === "S" ? S : Dg).push({ n: nm, r: m[3], vs: vs || "" });
+      });
+    });
+    if (!S.length && !Dg.length) return null;
+    // doubles: pair up team-mates who beat/lost to the same opponents
+    var pairs = [], lone = [], seen = {};
+    Dg.forEach(function (d) {
+      if (!d.vs) { lone.push(d); return; }
+      var k = d.r + "|" + d.vs;
+      if (seen[k] === undefined) { seen[k] = pairs.length; pairs.push({ n: [d.n], r: d.r, vs: d.vs }); }
+      else pairs[seen[k]].n.push(d.n);
+    });
+    return { S: S, P: pairs, L: lone };
+  };
+  var ball = function (r) { return '<span class="pb pb-s ' + (r === "W" ? "pb-y" : "pb-r") + '"></span>'; };
+  var detailHtml = function (wk) {
+    var d = matchDetail(wk), row = function (n, r, vs) {
+      return '<li><span class="fd-n">' + ball(r) + " " + esc(n) + (vs ? "<small>v " + esc(vs) + "</small>" : "") + '</span><span class="fd-r ' + (r === "W" ? "w" : "l") + '">' + (r === "W" ? "Won" : "Lost") + "</span></li>";
+    };
+    var sw = d.S.filter(function (x) { return x.r === "W"; }).length;
+    var html = '<div class="fd"><h4>Singles <span>' + sw + " won, " + (d.S.length - sw) + " lost</span></h4><ul>" +
+      d.S.map(function (x) { return row(x.n, x.r, x.vs); }).join("") + "</ul>";
+    if (d.P.length || d.L.length) {
+      html += "<h4>Doubles" + (d.L.length ? " <span>Each player's result</span>" : "") + "</h4><ul>" + d.P.map(function (x) { return row(x.n.join(" & "), x.r, x.vs); }).join("") +
+        d.L.map(function (x) { return row(x.n, x.r, ""); }).join("") + "</ul>";
+    }
+    return html + "</div>";
+  };
+  $("fixtures-list").addEventListener("click", function (e) { toggleFx(e.target.closest ? e.target.closest("li.fx-tap") : null); });
+  $("fixtures-list").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var li = e.target.closest ? e.target.closest("li.fx-tap") : null;
+    if (li && e.target === li) { e.preventDefault(); toggleFx(li); }
+  });
+  function toggleFx(li) {
+    if (!li) return;
+    var next = li.querySelector(".fx-det");
+    if (next) { li.removeChild(next); li.setAttribute("aria-expanded", "false"); return; }
+    var box = document.createElement("div");
+    box.className = "fx-det"; box.innerHTML = detailHtml(li.getAttribute("data-wk"));
+    li.appendChild(box); li.setAttribute("aria-expanded", "true");
+  }
   $("fixtures-list").innerHTML = D.fixtures.map(function (f) {
     var cls = ["fx"];
     var special = !playable(f);
@@ -179,6 +230,8 @@
     if (f.wk === nextKey) cls.push("next-up");
     if (dateOf(f) < today && f.venue !== "tbc" && f.venue !== "break") cls.push("past");
     var right = "";
+    var hasDet = !!f.result && !!matchDetail(f.wk);
+    if (hasDet) cls.push("fx-tap");
     if (f.result) {
       var r = f.result, o = r.us > r.them ? "won" : r.us < r.them ? "lost" : "drew";
       right = '<span class="score ' + o + '">' + r.us + "–" + r.them + "</span>";
@@ -186,11 +239,11 @@
     var label = f.venue === "bye" ? "Bye" : f.venue === "break" ? "Break" : f.venue === "tbc" ? "TBC" : f.venue;
     var wkLabel = (f.wk === "17+" ? "Wk 17+" : "Wk " + f.wk);
     var dateTxt = f.venue === "tbc" ? "From " + fmtDate(f.date) : fmtDate(f.date);
-    return '<li class="' + cls.join(" ") + '">' +
+    return '<li class="' + cls.join(" ") + '" data-wk="' + esc(f.wk) + '"' + (hasDet ? ' role="button" tabindex="0" aria-expanded="false"' : "") + ">" +
       '<span class="wk">' + esc(wkLabel) + "</span>" +
       '<span class="date">' + esc(dateTxt) + "</span>" +
       '<span class="tag ' + f.venue + '">' + (special ? "" : label) + "</span>" +
-      '<span class="opp">' + esc(f.opp) + oppSub(f) + "</span>" + right + "</li>";
+      '<span class="opp">' + esc(f.opp) + oppSub(f) + "</span>" + right + (hasDet ? '<span class="fx-car" aria-hidden="true"></span>' : "") + "</li>";
   }).join("");
 
   }
